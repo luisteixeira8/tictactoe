@@ -84,7 +84,7 @@ The board uses grid semantics and descriptive labels for screen readers. Turn up
 
 ## Design and motion
 
-The interface uses coral for X and acid green for O, with separate palettes for the dark and light themes. Orbitron, Chakra Petch and IBM Plex Mono are loaded from Google Fonts, with system fallbacks when the request is unavailable.
+The interface uses coral for X and acid green for O, with separate palettes for the dark and light themes. Chakra Petch and IBM Plex Mono are loaded from Google Fonts, with system fallbacks when the request is unavailable.
 
 Animations give each action a distinct response: X and O draw differently, winning cells rise before the line appears, draws shake the board, and rematches rebuild the grid. If `prefers-reduced-motion` is enabled, animation and transition durations are reduced.
 

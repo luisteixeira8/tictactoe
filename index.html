@@ -7,7 +7,7 @@
   <title>TIC TAC TOE — Premium Grid Game</title>
   <meta name="description" content="A fast, tactile and obsessively polished Tic Tac Toe game.">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
 
     :root {
       color-scheme: dark;
@@ -204,7 +204,7 @@
     .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--o); border-radius: 2px; }
     .hero-title {
       margin: 14px 0 16px;
-      font-family: "Orbitron", system-ui, sans-serif;
+      font-family: var(--display);
       font-weight: 900;
       text-transform: uppercase;
       width: min(38vw, 500px);
@@ -260,11 +260,12 @@
       border: 1px solid var(--line);
       border-radius: var(--r-md);
       background: var(--surface-2);
+      width: 100%;
       padding: 15px 16px;
       text-align: left;
       cursor: pointer;
       display: grid;
-      grid-template-columns: 48px 1fr 24px;
+      grid-template-columns: 48px minmax(0, 1fr) 24px;
       gap: 13px;
       align-items: center;
       transition: transform var(--fast) var(--ease), border-color var(--fast), background var(--fast);
@@ -273,9 +274,10 @@
     .mode-card.active { border-color: var(--o); background: color-mix(in srgb, var(--o) 8%, var(--surface-2)); }
     .mode-icon { width: 48px; height: 48px; border-radius: 15px; background: var(--surface-3); display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: 1.35rem; }
     .mode-card.active .mode-icon { color: #151511; background: var(--o); transform: rotate(-3deg); }
+    .mode-card > span:nth-child(2) { min-width: 0; }
     .mode-name { display: block; font-family: var(--display); text-transform: uppercase; font-size: 1.2rem; font-weight: 800; line-height: 1; }
-    .mode-desc { display: block; color: var(--muted); font-size: .7rem; margin-top: 5px; }
-    .radio-dot { width: 18px; height: 18px; border: 2px solid var(--muted); border-radius: 50%; display: grid; place-items: center; }
+    .mode-desc { display: block; color: var(--muted); font-size: .7rem; line-height: 1.35; margin-top: 5px; }
+    .radio-dot { width: 18px; height: 18px; justify-self: end; border: 2px solid var(--muted); border-radius: 50%; display: grid; place-items: center; }
     .mode-card.active .radio-dot { border-color: var(--o); }
     .mode-card.active .radio-dot::after { content: ""; width: 8px; height: 8px; background: var(--o); border-radius: 50%; }
     .difficulty { margin-bottom: 24px; animation: slide-in var(--mid) var(--snap); }
@@ -426,59 +428,279 @@
     .restart-in .cell { animation: restart-in 350ms var(--snap) both; animation-delay: calc(var(--i) * 28ms); }
     @keyframes restart-in { from { transform: scale(.76) rotate(-4deg); opacity: 0; } }
 
-    @media (max-width: 900px) {
-      .menu-grid { grid-template-columns: 1fr 360px; gap: 36px; }
-      .game-layout { grid-template-columns: 1fr minmax(300px, 520px); max-width: 780px; }
-      .right-panel { display: none; }
+    /* Mobile-first layout */
+    .topbar {
+      padding: max(10px, env(safe-area-inset-top)) 12px 8px;
     }
-    @media (max-width: 680px) {
-      .topbar { padding-inline: 14px; }
-      .brand-word { display: none; }
-      .screen { padding: 72px 14px 18px; }
-      .menu-grid { grid-template-columns: 1fr; gap: 24px; align-content: center; }
-      .hero-block { text-align: center; }
-      .eyebrow { justify-content: center; }
-      .hero-title { width: min(76vw, 320px); min-width: 0; margin: 12px auto; }
-      .title-word { font-size: clamp(1.65rem, 8vw, 2.2rem); }
-      .hero-copy { display: none; }
-      .menu-panel { width: min(100%, 430px); margin: auto; padding: 18px; border-radius: 26px; }
-      .mode-card { padding: 12px; }
-      .mode-icon { width: 43px; height: 43px; }
-      .game-screen { align-items: start; }
-      .game-layout { display: flex; flex-direction: column; gap: 11px; width: min(100%, 520px); }
-      .game-center { width: 100%; order: 1; }
-      .side-panel { display: contents; }
-      .round-wrap { order: 0; align-self: stretch; display: flex; align-items: baseline; justify-content: space-between; padding-inline: 5px; }
-      .round-number { display: inline; font-size: 2rem; margin-left: 7px; }
-      .score-stack { order: 2; align-self: stretch; grid-template-columns: 1fr 1fr 72px; gap: 7px; }
-      .score-card { padding: 9px 10px; border-radius: 15px; }
-      .score-card.active { transform: translateY(-3px); }
-      .mini-mark { width: 25px; height: 25px; border-radius: 8px; }
-      .player-name { font-size: .82rem; }
-      .score-num { font-size: 1.25rem; }
-      .streak { display: none; }
-      .score-draw .player-name { font-size: 0; }
-      .score-draw .player-name::after { content: "EMP"; font-size: .72rem; }
-      .history-wrap { order: 3; align-self: stretch; margin-top: 2px; display: flex; gap: 10px; align-items: center; }
-      .history-title { margin: 0; }
-      .history-chip { width: 23px; height: 23px; border-radius: 7px; }
-      .status-bar { margin-bottom: 10px; }
-      .board-shell { padding: 9px; }
-      .board-actions { margin-top: 10px; }
-      .mood-mark, .quote { display: none; }
-      .right-panel { display: contents; }
-      .hint-toggle { order: 4; align-self: flex-end; margin-top: -30px; }
-      .result-card { bottom: max(10px, env(safe-area-inset-bottom)); }
+    .brand { min-width: 44px; min-height: 44px; padding: 10px; }
+    .brand-word { display: none; }
+    .icon-btn { width: 44px; height: 44px; }
+    .volume-panel { position: fixed; top: max(64px, calc(env(safe-area-inset-top) + 54px)); right: 12px; width: min(260px, calc(100vw - 24px)); }
+    .volume-slider { height: 32px; }
+
+    .screen {
+      min-height: 100svh;
+      padding: max(66px, calc(env(safe-area-inset-top) + 58px)) 12px max(12px, env(safe-area-inset-bottom));
     }
-    @media (max-height: 720px) and (max-width: 680px) {
-      .menu-screen { align-items: start; }
-      .hero-title { width: 220px; }
-      .menu-grid { gap: 12px; }
-      .menu-panel { padding: 14px; }
-      .mode-list { margin-bottom: 14px; }
-      .difficulty { margin-bottom: 14px; }
-      .mode-card { padding-block: 8px; }
+
+    .menu-screen { align-items: start; }
+    .menu-grid {
+      width: min(100%, 430px);
+      grid-template-columns: 1fr;
+      gap: clamp(12px, 3svh, 22px);
+      align-content: center;
+    }
+    .hero-block { text-align: center; }
+    .eyebrow { justify-content: center; font-size: .6rem; }
+    .eyebrow::before { width: 22px; }
+    .hero-title {
+      width: min(58vw, 230px);
+      min-width: 0;
+      margin: 8px auto 0;
+    }
+    .title-word { font-size: clamp(1.35rem, 6.8vw, 2rem); }
+    .hero-copy { display: none; }
+    .menu-panel {
+      width: 100%;
+      margin: auto;
+      padding: 16px;
+      border-radius: 24px;
+    }
+    .panel-step { margin-bottom: 8px; font-size: .68rem; }
+    .mode-list { gap: 8px; margin-bottom: 16px; }
+    .mode-card {
+      min-height: 64px;
+      grid-template-columns: 42px minmax(0, 1fr) 20px;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 17px;
+    }
+    .mode-card:hover { transform: none; }
+    .mode-card:active { transform: scale(.985); }
+    .mode-icon { width: 42px; height: 42px; border-radius: 13px; font-size: 1.05rem; }
+    .mode-name { font-size: 1rem; }
+    .mode-desc { overflow-wrap: break-word; }
+    .difficulty { margin-bottom: 16px; }
+    .segment { min-height: 44px; padding: 9px 5px; }
+    .primary-btn { min-height: 56px; padding: 12px 14px; border-radius: 17px; font-size: 1rem; }
+
+    .game-screen { align-items: start; }
+    .game-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(100%, 520px);
+      margin: 0 auto;
+    }
+    .side-panel { display: contents; }
+    .round-wrap {
+      order: 0;
+      align-self: stretch;
+      display: flex;
+      align-items: baseline;
+      padding-inline: 3px;
+    }
+    .round-label { font-size: .62rem; }
+    .round-number { display: inline; font-size: 1.45rem; margin-left: 6px; }
+    .score-stack {
+      order: 1;
+      align-self: stretch;
+      grid-template-columns: 1fr 1fr .7fr;
+      gap: 6px;
+    }
+    .score-card { min-width: 0; padding: 8px; border-radius: 14px; }
+    .score-card.active { transform: translateY(-2px); }
+    .player-id { min-width: 0; gap: 6px; }
+    .mini-mark { width: 25px; height: 25px; flex: 0 0 auto; border-radius: 8px; font-size: .92rem; }
+    .player-name { overflow: hidden; font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
+    .score-num { margin-left: 4px; font-size: 1.2rem; }
+    .score-draw .player-name { display: none; }
+    .streak { display: none; }
+
+    .game-center { order: 2; width: 100%; min-width: 0; }
+    .status-bar { min-height: 30px; gap: 8px; margin-bottom: 7px; padding-inline: 3px; }
+    .turn-status { gap: 8px; }
+    .turn-pip { width: 8px; height: 8px; }
+    .turn-copy { font-size: clamp(.72rem, 3.4vw, .9rem); }
+    .mode-badge { padding: 6px 8px; font-size: .52rem; }
+    .board-shell { padding: 7px; border-radius: 24px; }
+    .board-shell::before { inset: 7px; border-radius: 17px; }
+    .board { gap: 6px; }
+    .cell { border-radius: clamp(13px, 4vw, 19px); }
+    .mark-o { border-width: clamp(7px, 2.8vw, 11px); }
+    .board-actions { gap: 7px; margin-top: 8px; }
+    .text-btn { min-height: 44px; padding: 10px 14px; }
+
+    .history-wrap {
+      order: 3;
+      align-self: stretch;
+      min-height: 26px;
+      margin-top: 0;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      overflow: hidden;
+    }
+    .history-title { flex: 0 0 auto; margin: 0; font-size: .55rem; }
+    .history { min-width: 0; min-height: 24px; overflow-x: auto; scrollbar-width: none; }
+    .history::-webkit-scrollbar { display: none; }
+    .history-chip { width: 24px; height: 24px; flex: 0 0 auto; border-radius: 7px; }
+    .mood-mark, .quote { display: none; }
+    .right-panel { display: contents; }
+    .right-panel > div:last-child { display: contents; }
+    .hint-toggle { order: 4; align-self: flex-end; min-height: 36px; margin-top: -34px; }
+
+    .result-card {
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      transform: translateY(calc(100% + 24px));
+      border-width: 1px 0 0;
+      border-radius: 26px 26px 0 0;
+      padding: 18px 16px max(16px, env(safe-area-inset-bottom));
+    }
+    .result-card.show { transform: translateY(0); }
+    .result-actions { gap: 8px; }
+    .play-again, .menu-again { min-height: 50px; }
+
+    @media (max-width: 350px) {
+      .screen { padding-inline: 9px; }
+      .menu-panel { padding: 13px; }
+      .mode-desc { display: none; }
+      .mode-card { min-height: 58px; }
+      .mode-badge { display: none; }
+      .score-card { padding-inline: 6px; }
+      .player-name { font-size: .66rem; }
+    }
+
+    @media (max-height: 720px) and (orientation: portrait) {
+      .menu-grid { gap: 9px; }
+      .eyebrow { display: none; }
+      .hero-title { width: min(42vw, 178px); margin-top: 0; }
+      .menu-panel { padding: 13px; }
+      .mode-list, .difficulty { margin-bottom: 11px; }
+      .mode-card { min-height: 58px; padding-block: 7px; }
       .mode-icon { width: 38px; height: 38px; }
+      .primary-btn { min-height: 52px; }
+      .game-layout { gap: 6px; }
+      .score-card { padding-block: 6px; }
+      .status-bar { margin-bottom: 5px; }
+      .board-actions { margin-top: 6px; }
+      .history-wrap { min-height: 24px; }
+    }
+
+    @media (min-width: 681px) {
+      .topbar { padding: max(14px, env(safe-area-inset-top)) clamp(16px, 4vw, 48px) 12px; }
+      .brand { min-width: 0; min-height: 0; padding: 4px; }
+      .brand-word { display: inline; }
+      .icon-btn { width: 42px; height: 42px; }
+      .volume-panel { position: absolute; top: calc(100% + 10px); right: 0; width: 205px; }
+      .volume-slider { height: 20px; }
+      .screen { padding: 82px clamp(16px, 4vw, 48px) 24px; }
+
+      .menu-screen { align-items: center; }
+      .menu-grid { width: min(1120px, 100%); grid-template-columns: 1fr 360px; gap: 36px; }
+      .hero-block { text-align: left; }
+      .eyebrow { justify-content: flex-start; font-size: .68rem; }
+      .eyebrow::before { width: 28px; }
+      .hero-title { width: min(38vw, 500px); min-width: 300px; margin: 14px 0 16px; }
+      .title-word { font-size: clamp(1.75rem, 3.2vw, 3.35rem); }
+      .hero-copy { display: block; }
+      .menu-panel { width: auto; margin: 0; padding: clamp(20px, 4vw, 34px); border-radius: var(--r-lg); }
+      .panel-step { margin-bottom: 12px; font-size: .78rem; }
+      .mode-list { gap: 10px; margin-bottom: 24px; }
+      .mode-card { min-height: 0; grid-template-columns: 48px minmax(0, 1fr) 24px; gap: 13px; padding: 15px 16px; border-radius: var(--r-md); }
+      .mode-card:hover { transform: translateX(4px); }
+      .mode-icon { width: 48px; height: 48px; border-radius: 15px; font-size: 1.35rem; }
+      .mode-name { font-size: 1.2rem; }
+      .difficulty { margin-bottom: 24px; }
+      .segment { min-height: 0; padding: 10px 6px; }
+      .primary-btn { min-height: 0; padding: 17px 20px; border-radius: var(--r-md); font-size: 1.1rem; }
+
+      .game-screen { align-items: center; }
+      .game-layout { display: grid; grid-template-columns: 1fr minmax(300px, 520px); gap: clamp(20px, 4vw, 46px); width: min(780px, 100%); }
+      .game-center, .left-panel, .right-panel { order: initial; }
+      .side-panel { display: flex; }
+      .round-wrap { display: block; padding: 0; }
+      .round-label { font-size: .68rem; }
+      .round-number { display: block; margin: 5px 0 0; font-size: clamp(3.2rem, 7vw, 5.5rem); }
+      .score-stack { grid-template-columns: 1fr; gap: 9px; }
+      .score-card { padding: 14px 15px; border-radius: var(--r-md); }
+      .score-card.active { transform: translateX(6px); }
+      .player-id { gap: 10px; }
+      .mini-mark { width: 30px; height: 30px; border-radius: 10px; font-size: 1.1rem; }
+      .player-name { font-size: 1rem; }
+      .score-num { font-size: 1.65rem; }
+      .score-draw .player-name { display: inline; }
+      .streak { display: block; }
+      .game-center { width: auto; }
+      .status-bar { margin-bottom: 14px; padding-inline: 4px; }
+      .turn-status { gap: 10px; }
+      .turn-pip { width: 10px; height: 10px; }
+      .turn-copy { font-size: 1rem; }
+      .mode-badge { display: inline; padding: 7px 10px; font-size: .6rem; }
+      .board-shell { padding: clamp(10px, 2vw, 15px); border-radius: clamp(25px, 5vw, 40px); }
+      .board-shell::before { inset: 10px; border-radius: calc(clamp(25px, 5vw, 40px) - 8px); }
+      .board { gap: clamp(7px, 1.5vw, 11px); }
+      .cell { border-radius: clamp(15px, 3vw, 25px); }
+      .mark-o { border-width: clamp(8px, 1.8vw, 14px); }
+      .board-actions { gap: 9px; margin-top: 15px; }
+      .text-btn { min-height: 0; padding: 9px 13px; }
+      .history-wrap { display: block; margin-top: auto; overflow: visible; }
+      .history-title { margin-bottom: 9px; font-size: .62rem; }
+      .history { overflow: visible; }
+      .history-chip { width: 28px; height: 28px; border-radius: 9px; }
+      .hint-toggle { min-height: 0; margin-top: 0; }
+      .right-panel { display: none; }
+      .result-card { left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); width: min(440px, calc(100% - 28px)); transform: translate(-50%, calc(100% + 40px)) scale(.94); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; }
+      .result-card.show { transform: translate(-50%, 0) scale(1); }
+    }
+
+    @media (min-width: 901px) {
+      .menu-grid { grid-template-columns: minmax(0, 1.1fr) minmax(320px, .72fr); gap: clamp(32px, 7vw, 96px); }
+      .hero-title { min-width: 340px; }
+      .game-layout { width: min(1100px, 100%); grid-template-columns: 240px minmax(300px, 540px) 240px; }
+      .right-panel { display: flex; }
+      .right-panel > div:last-child { display: block; }
+      .mood-mark, .quote { display: block; }
+    }
+
+    @media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+      .topbar { padding-block: 5px; }
+      .screen { padding: max(52px, calc(env(safe-area-inset-top) + 48px)) 12px 8px; }
+      .menu-grid { width: min(100%, 720px); grid-template-columns: 210px 1fr; gap: 18px; }
+      .hero-block { text-align: center; }
+      .hero-title { width: min(33svh, 180px); min-width: 0; margin-inline: auto; }
+      .hero-copy, .eyebrow { display: none; }
+      .menu-panel { padding: 11px 14px; }
+      .panel-step { margin-bottom: 6px; }
+      .mode-list { grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+      .mode-card { min-height: 54px; grid-template-columns: 36px minmax(0, 1fr) 18px; gap: 8px; padding: 6px 9px; }
+      .mode-icon { width: 36px; height: 36px; }
+      .mode-name { font-size: .9rem; }
+      .mode-desc { display: none; }
+      .difficulty { margin-bottom: 8px; }
+      .segment { min-height: 38px; padding-block: 6px; }
+      .primary-btn { min-height: 46px; padding-block: 8px; }
+
+      .game-layout { display: grid; grid-template-columns: 150px minmax(260px, 1fr); gap: 14px; width: min(650px, 100%); align-items: center; }
+      .left-panel { display: flex; min-height: 0; padding: 0; gap: 7px; }
+      .round-wrap { display: block; }
+      .round-number { display: block; margin: 2px 0 0; font-size: 2rem; }
+      .score-stack { grid-template-columns: 1fr; gap: 4px; }
+      .score-card { padding: 5px 7px; }
+      .score-card.active { transform: translateX(3px); }
+      .streak { display: none; }
+      .history-wrap { display: block; min-height: 0; }
+      .history-title { margin-bottom: 4px; }
+      .history-chip { width: 20px; height: 20px; }
+      .game-center { width: min(100%, calc(100svh - 142px)); justify-self: center; }
+      .status-bar { min-height: 24px; margin-bottom: 4px; }
+      .board-shell { padding: 7px; }
+      .board { gap: 6px; }
+      .board-actions { margin-top: 4px; }
+      .text-btn { min-height: 36px; padding-block: 6px; }
+      .right-panel { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
