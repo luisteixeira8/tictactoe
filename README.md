@@ -6,7 +6,7 @@ A polished browser version of the classic game, built with plain HTML, CSS and J
 
 **No framework, build step or runtime dependencies.**
 
-[Run locally](#running-the-game) · [Features](#features) · [How the CPU works](#how-the-cpu-works) · [Controls](#controls)
+[Live demo](https://luisteixeira8.github.io/tictactoe/) · [Run locally](#running-the-game) · [Features](#features) · [How the CPU works](#how-the-cpu-works) · [Controls](#controls)
 
 </div>
 
@@ -14,7 +14,7 @@ A polished browser version of the classic game, built with plain HTML, CSS and J
 
 This project turns Tic Tac Toe into a small arcade-style experience. It includes two-player and CPU modes, three difficulty levels, procedural sound, light and dark themes, and responsive controls for keyboard, mouse and touch.
 
-Everything lives in a single [`index.html`](./index.html) file. Open it directly in a browser or serve it with any static file server.
+The interface, styles and game logic are kept in separate files and run directly in the browser. Open `index.html` or serve the repository with any static file server.
 
 ## Features
 
@@ -44,6 +44,23 @@ python3 -m http.server 8000
 Then visit [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 There is nothing to install or build.
+
+## Publishing with GitHub Pages
+
+The repository includes a GitHub Actions workflow that publishes the site whenever a change is pushed to `main`.
+
+To enable the first deployment:
+
+1. Make sure the repository is public when using GitHub Free.
+2. Open **Settings → Pages** in the GitHub repository.
+3. Under **Build and deployment**, select **GitHub Actions** as the source.
+4. Push the project to `main`, or run **Deploy to GitHub Pages** manually from the **Actions** tab.
+
+The site will be available at:
+
+<https://luisteixeira8.github.io/tictactoe/>
+
+No build command, package installation or paid hosting is required.
 
 ## Game modes
 
@@ -94,8 +111,13 @@ Sound effects are generated at runtime with the Web Audio API, so the project do
 
 ```text
 tictactoe/
-├── index.html   # Interface, styles, game logic, CPU and sound
-└── README.md    # Project documentation
+├── .github/workflows/           # GitHub Pages deployment
+├── assets/
+│   ├── css/styles.css           # Themes, layout and animation
+│   └── js/game.js               # Game logic, CPU, input and sound
+├── favicon.svg                  # Browser icon
+├── index.html                   # Accessible page structure
+└── README.md                    # Project overview
 ```
 
 The JavaScript is organised by responsibility inside an IIFE:
@@ -116,7 +138,7 @@ Effects such as `backdrop-filter` improve the presentation but are not required 
 
 ## Customisation
 
-The main design tokens are defined near the top of `index.html`.
+The main design tokens are defined near the top of `assets/css/styles.css`.
 
 ### Player colours
 
@@ -161,13 +183,3 @@ volume: .85
 ```html
 <input type="range" value="85">
 ```
-
-## Contributing
-
-Focused improvements are welcome. Keep the project dependency-free, test both themes and input methods, and check the layout on mobile before opening a pull request.
-
-Changes to the rules or CPU should be tested with both starting players and all eight possible winning lines.
-
-## License
-
-This repository does not currently include a licence. Until one is added, standard copyright rules apply.
