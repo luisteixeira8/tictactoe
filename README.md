@@ -24,6 +24,7 @@ The interface, styles and game logic are kept in separate files and run directly
 - Pick one of six themes, from the menu or in the middle of a round
 - Hear a different background song and set of sounds in each theme, with separate volumes for music and sounds
 - Navigate the board with a keyboard, mouse or touchscreen
+- Read how to play from the **?** button, in the menu or in the middle of a round
 - Play comfortably on desktop, tablet and mobile screens
 - Pause the menu animation, or reduce all animations through the operating system's motion preference
 

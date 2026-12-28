@@ -46,7 +46,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--text); outl
 .brand-mark i:nth-child(2n+1) { opacity: .45; }
 .brand-word { font: var(--display-weight) calc(1rem * var(--dk))/1 var(--display); text-transform: var(--caps); }
 [data-screen="menu"] .brand { visibility: hidden; }
-[data-screen="menu"] .theme-control { display: none; }
+[data-screen="menu"] :is(.theme-control, .game-help) { display: none; }
 .top-actions { display: flex; gap: 8px; }
 .sound-control, .theme-control { position: relative; }
 [data-screen="menu"] .sound-control { order: 1; }
@@ -69,6 +69,30 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--text); outl
 .volume-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: var(--ui-strong); }
 .volume-slider { width: 100%; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .volume-slider + .volume-head { margin-top: 10px; }
+
+/* How to play */
+.help-dialog {
+  width: min(460px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); padding: 0; overflow: auto; overscroll-behavior: contain;
+  border: var(--border) solid var(--panel-line); border-radius: var(--radius); background: var(--popover, var(--panel)); color: var(--panel-text, var(--text));
+}
+.help-dialog::backdrop { background: rgb(0 0 0 / .5); }
+.help-dialog[open] { animation: help-in 240ms var(--ease); }
+@keyframes help-in { from { opacity: 0; transform: translateY(10px); } }
+.help-body { padding: 22px; font-size: calc(1rem * var(--uk)); line-height: 1.4; }
+.help-body :is(h2, h3) { margin: 0; font: var(--display-weight) calc(1.5rem * var(--dk))/1.2 var(--display); text-transform: var(--caps); outline: none; }
+.help-body h3 { margin-top: 20px; font-size: calc(1.1rem * var(--dk)); }
+.help-body p { margin: 10px 0 0; }
+.help-lines { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; padding: 0; text-align: center; font-weight: var(--ui-strong); }
+.help-board { width: 66px; margin: 0 auto 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.help-board i { aspect-ratio: 1; border: 1.5px solid currentColor; }
+.help-board .on { background: currentColor; }
+.help-body dl { margin: 8px 0 0; display: grid; gap: 6px; }
+.help-body dl div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; }
+.help-body dt { font-weight: var(--ui-strong); }
+.help-body dd { margin: 0; }
+/* Stays in view when the text scrolls. */
+.help-body .play-again { position: sticky; bottom: 0; width: 100%; margin-top: 22px; }
+@media (hover: none) and (pointer: coarse) { .help-keys { display: none; } }
 
 /* Theme picker */
 .theme-picker { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -117,9 +141,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--text); outl
 /* Pause: on the theme line on small screens, beside the sound button on larger ones. */
 .stage .hero-shell { grid-area: 1 / 1; }
 .stage .theme-picker { grid-area: 2 / 1; }
-.pause-btn { z-index: 1; }
+.pause-btn, .help-btn { z-index: 1; }
 @media (max-width: 759px) {
-  .stage .pause-btn.icon-btn { grid-area: 2 / 1; justify-self: end; margin-top: -13px; border: 0; background: none; box-shadow: none; color: var(--text); }
+  .stage :is(.pause-btn, .help-btn).icon-btn { grid-area: 2 / 1; justify-self: end; margin-top: -13px; border: 0; background: none; box-shadow: none; color: var(--text); }
+  .stage .help-btn.icon-btn { margin-right: 44px; }
 }
 [data-paused] .ambient { animation-play-state: paused; }
 
@@ -279,7 +304,8 @@ input:focus-visible + .switch { outline: 3px solid var(--text); outline-offset: 
   }
   .hero-title { grid-area: title; align-self: end; margin: 0; }
   .stage { grid-area: stage; align-self: center; gap: 26px; }
-  .pause-btn { position: absolute; top: 18px; right: calc(clamp(24px, 4vw, 48px) + 52px); }
+  .pause-btn, .help-btn { position: absolute; top: 18px; right: calc(clamp(24px, 4vw, 48px) + 52px); }
+  .help-btn { margin-right: 52px; }
   .menu-panel { grid-area: panel; align-self: start; padding: 18px; }
   .stage .theme-picker { width: min(100%, 560px); margin: 0 auto; }
   .stage legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
@@ -325,7 +351,8 @@ input:focus-visible + .switch { outline: 3px solid var(--text); outline-offset: 
   .menu-grid { width: 100%; grid-template: "title stage" auto "panel stage" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 10px 24px; --hero-size: calc(100svh - 102px - var(--foot)); }
   .hero-title { grid-area: title; margin: 0; --letter: 30px; }
   .stage { grid-area: stage; gap: 14px; padding-right: 56px; }
-  .pause-btn { position: absolute; top: 70px; right: clamp(24px, 4vw, 48px); }
+  .pause-btn, .help-btn { position: absolute; top: 70px; right: clamp(24px, 4vw, 48px); }
+  .stage .help-btn.icon-btn { top: 122px; margin-right: 0; }
   .stage legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
   [data-picker="menu"] .theme-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
   .menu-panel { grid-area: panel; padding: 12px; }

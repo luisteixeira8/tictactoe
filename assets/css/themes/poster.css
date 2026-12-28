@@ -14,7 +14,7 @@
   --accent: #ffffff; --on-accent: #161616; --draw: #ffffff; --on-draw: #161616;
 }
 [data-theme="poster"][data-turn="D"] { --bg: #ffc21a; }
-[data-theme="poster"] .popover { color: #161616; --text: #161616; --panel-text: #161616; --accent: #161616; border-color: #161616; }
+[data-theme="poster"] :is(.popover, .help-dialog) { color: #161616; --text: #161616; --panel-text: #161616; --accent: #161616; --on-accent: #ffffff; border-color: #161616; }
 [data-theme="poster"] body { transition: background-color 180ms; }
 [data-theme="poster"] .menu-panel { border: 0; padding: 0; }
 [data-theme="poster"] :is(.mode-card, .score-card).active { background: var(--accent); color: var(--on-accent); box-shadow: none; }

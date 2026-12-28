@@ -25,6 +25,7 @@
         <span class="brand-word">TIC TAC TOE</span>
       </button>
       <div class="top-actions">
+        <button class="icon-btn game-help" data-help aria-label="How to play" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18h.01"/></svg></button>
         <div class="sound-control" id="soundControl">
           <button class="icon-btn" id="soundBtn" aria-label="Adjust music and sounds" aria-expanded="false" aria-controls="volumePanel">
             <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>
@@ -68,6 +69,7 @@
               <svg class="when-playing" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
               <svg class="when-paused hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13L18.500 12Z"/></svg>
             </button>
+            <button class="icon-btn help-btn" data-help aria-label="How to play" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18h.01"/></svg></button>
             <fieldset class="theme-picker" data-picker="menu"><legend>Theme: <span id="themeName"></span></legend></fieldset>
           </div>
           <div class="menu-panel">
@@ -155,6 +157,36 @@
     <div class="particles" id="particles" aria-hidden="true"></div>
     <div class="sr-only" id="announcer" aria-live="assertive"></div>
   </div>
+
+  <dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="help-body">
+      <h2 id="helpTitle" tabindex="-1" autofocus>How to play</h2>
+      <p>Take turns placing your mark in an empty cell. The first to get three in a row wins the round.</p>
+      <ul class="help-lines">
+        <li><span class="help-board" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>Across</li>
+        <li><span class="help-board" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i></span>Down</li>
+        <li><span class="help-board" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i></span>Diagonal</li>
+      </ul>
+      <p>If the board fills up with no line, the round is a draw. X opens the first round, then O and X take turns opening.</p>
+      <h3>Choose your rival</h3>
+      <dl>
+        <div><dt>Easy</dt><dd>The CPU plays at random. Turn on Subtle hint to see a good move.</dd></div>
+        <div><dt>Medium</dt><dd>It usually plays well, but slips up.</dd></div>
+        <div><dt>Hard</dt><dd>It never makes a mistake. A draw is the best you can get.</dd></div>
+        <div><dt>Local duel</dt><dd>Two players share the screen. Player 1 is X, player 2 is O.</dd></div>
+      </dl>
+      <div class="help-keys">
+        <h3>Keyboard</h3>
+        <dl>
+          <div><dt>Arrows</dt><dd>Move around the board</dd></div>
+          <div><dt>Enter</dt><dd>Place your mark</dd></div>
+          <div><dt>R</dt><dd>Restart the round</dd></div>
+          <div><dt>Esc</dt><dd>Go back to the menu</dd></div>
+        </dl>
+      </div>
+      <button class="play-again" id="helpClose">Got it</button>
+    </div>
+  </dialog>
 
   <script src="assets/js/sound.js"></script>
   <script src="assets/js/game.js"></script>
