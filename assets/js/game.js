@@ -422,7 +422,14 @@
     p.panel.addEventListener('click', e => e.stopPropagation());
   });
   document.addEventListener('click', () => togglePopover(null, false));
+  const help = $('#helpDialog');
+  $$('[data-help]').forEach(btn => btn.addEventListener('click', () => { audio.click(); help.showModal(); help.scrollTop = 0; }));
+  $('#helpClose').addEventListener('click', () => { audio.click(); help.close(); });
+  // The body fills the dialog, so a click on the dialog itself is on the backdrop.
+  help.addEventListener('click', e => { if (e.target === help) help.close(); });
+
   document.addEventListener('keydown', e => {
+    if (help.open) return;
     const openPopover = popovers.find(p => p.panel.classList.contains('show'));
     if (e.key === 'Escape' && openPopover) { togglePopover(null, false); openPopover.btn.focus(); return; }
     if(e.key==='Escape'&&el.game.classList.contains('active')) goMenu();
