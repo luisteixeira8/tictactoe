@@ -97,7 +97,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--text); outl
 .menu-grid { width: min(100%, 440px); margin: 0 auto; display: grid; gap: 16px; --hero-size: clamp(140px, calc(100svh - 504px - var(--foot)), 300px); }
 .signature { position: absolute; inset: auto 0 env(safe-area-inset-bottom); margin: 0; text-align: center; font-size: .875rem; line-height: 44px; color: var(--text); }
 .signature a { display: inline-block; color: inherit; font-weight: var(--ui-strong); text-underline-offset: 3px; }
-.sig-tiles { display: none; }
 .stage { display: grid; gap: 14px; min-width: 0; }
 .stage .hero-shell { width: min(100%, calc(var(--hero-size) * var(--hero-k, 1))); cursor: pointer; }
 [data-picker="menu"] .theme-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
