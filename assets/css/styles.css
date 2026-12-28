@@ -90,10 +90,12 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--text); outl
 }
 .screen.active { position: relative; opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .game-screen { align-items: safe center; }
-.menu-screen { padding-top: max(16px, env(safe-area-inset-top)); }
+.menu-screen { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
 
 /* Menu: one large live board in the chosen theme, with the choices beside it. */
-.menu-grid { width: min(100%, 440px); margin: 0 auto; display: grid; gap: 16px; --hero-size: clamp(140px, calc(100svh - 520px), 300px); }
+.menu-grid { width: min(100%, 440px); margin: 0 auto; display: grid; gap: 16px; --hero-size: clamp(140px, calc(100svh - 548px), 300px); }
+.signature { position: absolute; inset: auto 0 env(safe-area-inset-bottom); margin: 0; text-align: center; font-size: .875rem; line-height: 44px; color: var(--text); }
+.signature a { display: inline-block; color: inherit; font-weight: var(--ui-strong); text-underline-offset: 3px; }
 .stage { display: grid; gap: 14px; min-width: 0; }
 .stage .hero-shell { width: min(100%, calc(var(--hero-size) * var(--hero-k, 1))); cursor: pointer; }
 [data-picker="menu"] .theme-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
@@ -269,9 +271,10 @@ input:focus-visible + .switch { outline: 3px solid var(--text); outline-offset: 
 @media (min-width: 760px) {
   .topbar { padding: 18px clamp(24px, 4vw, 48px) 12px; }
   .screen { align-items: center; padding: 78px clamp(24px, 4vw, 48px) 28px; }
+  .menu-screen { padding-bottom: 44px; }
   .menu-grid {
     width: min(1120px, 100%); grid-template: "title stage" auto "panel stage" auto / minmax(290px, 390px) minmax(0, 1fr);
-    gap: 32px clamp(32px, 7vw, 96px); --hero-size: clamp(260px, calc(100svh - 280px), 540px);
+    gap: 32px clamp(32px, 7vw, 96px); --hero-size: clamp(260px, calc(100svh - 296px), 540px);
   }
   .hero-title { grid-area: title; align-self: end; margin: 0; }
   .stage { grid-area: stage; align-self: center; gap: 26px; }
@@ -315,8 +318,9 @@ input:focus-visible + .switch { outline: 3px solid var(--text); outline-offset: 
 /* Phones on their side: scores, board and dock in three columns. */
 @media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
   .screen { padding-block: 56px 10px; }
-  .menu-screen { padding-top: 12px; }
-  .menu-grid { width: 100%; grid-template: "title stage" auto "panel stage" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 10px 24px; --hero-size: calc(100svh - 120px); }
+  .menu-screen { padding-top: 12px; padding-bottom: 34px; }
+  .signature { line-height: 32px; }
+  .menu-grid { width: 100%; grid-template: "title stage" auto "panel stage" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 10px 24px; --hero-size: calc(100svh - 136px); }
   .hero-title { grid-area: title; margin: 0; --letter: 30px; }
   .stage { grid-area: stage; gap: 14px; padding-right: 56px; }
   .pause-btn { position: absolute; top: 70px; right: clamp(24px, 4vw, 48px); }

@@ -42,3 +42,5 @@
 [data-theme="tile"] .title-word .title-t { --tile-color: #1b43a6; --corner-color: #f2b632; color: #ffffff; }
 [data-theme="tile"] .title-word .title-o { --tile-color: #f2b632; --corner-color: #1b43a6; }
 [data-theme="tile"] .hero-title { --letter-size: .66; --letter-gap: 2px; }
+/* The frieze runs behind the signature on large screens. */
+[data-theme="tile"] .signature { width: fit-content; margin: 0 auto; padding: 0 16px; background: var(--bg); }
