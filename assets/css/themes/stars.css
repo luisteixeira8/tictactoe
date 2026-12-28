@@ -1,0 +1,39 @@
+/* Stars: a night sky. A win joins three pieces into a constellation. */
+[data-theme="stars"] {
+  --bg: #11163d; --text: #ffffff; --muted: #b3bdf5;
+  --panel: #1b2256; --panel-line: #3f4a96; --field: #262f6e;
+  --accent: #ffd977; --on-accent: #11163d;
+  --x: #ffd977; --on-x: #11163d; --o: #f58fb0; --on-o: #11163d;
+  --draw: #b3bdf5; --on-draw: #11163d;
+  --display: "Marcellus", Optima, serif; --ui: "Figtree", "Avenir Next", sans-serif;
+  --display-weight: 400; --dk: 1.06; --uk: .96;
+  --border: 1px; --radius: 20px; --radius-s: 14px;
+}
+[data-theme="stars"] #ambient { display: block; }
+.ambient { position: fixed; max-width: 4px; max-height: 4px; left: var(--left); top: var(--top); border-radius: 50%; background: #c3cbfa; pointer-events: none; animation: twinkle var(--speed) ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .8; } to { opacity: .15; } }
+[data-theme="stars"] .app-shell {
+  background:
+    radial-gradient(circle, #8d98db 1px, transparent 1.6px) 30px 40px / 190px 170px,
+    radial-gradient(circle, #6672c4 1px, transparent 1.6px) 110px 120px / 230px 250px,
+    radial-gradient(circle, #c3cbfa 1.3px, transparent 2px) 60px 210px / 410px 370px;
+}
+[data-theme="stars"] .board { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke='%235e6bc4' stroke-width='2.500' stroke-linecap='round' stroke-dasharray='.1 9'%3E%3Cpath d='M100 6V296M200 6V296M6 100H296M6 200H296'/%3E%3C/svg%3E") center / 100% 100%; }
+[data-theme="stars"] .cell { --mark: 60%; z-index: 1; }
+[data-theme="stars"] .cell:not(.filled)::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8d98db; }
+[data-theme="stars"] .filled .mark:not(.still) { animation: star-rise 640ms var(--snap) both; }
+@keyframes star-rise { from { transform: scale(.1) rotate(-50deg); opacity: 0; filter: brightness(2.2); } 60% { filter: brightness(1.5); } }
+[data-theme="stars"] .loser { opacity: .28; transition: opacity 600ms; }
+[data-theme="stars"] .winner .mark, [data-theme="stars"] .winner .mark:not(.still) { animation: star-pulse 1.5s ease-in-out 4 alternate; animation-delay: var(--delay); }
+@keyframes star-pulse { to { transform: scale(1.14); filter: brightness(1.12); } }
+[data-theme="stars"] .win-line { color: #ffffff; z-index: 0; }
+[data-theme="stars"] .win-line path { stroke-width: .8; animation-duration: 900ms; }
+[data-theme="stars"] .confetti { width: 5px; height: 5px; border-radius: 50%; }
+
+/* Title: the three Ts are joined like a constellation, and the O is a planet. */
+[data-theme="stars"] .hero-title { --letter-size: .86; }
+[data-theme="stars"] .title-word .title-o::after { content: ""; position: absolute; width: 112%; height: 26%; border: 2px solid #c3cbfa; border-radius: 50%; rotate: -20deg; }
+@media (min-width: 1024px) and (min-height: 501px), (min-width: 760px) and (min-height: 501px) and (orientation: landscape) {
+  [data-theme="stars"] .hero-title { --letter-gap: 16px; }
+  [data-theme="stars"] .title-word:not(:last-child) .title-t::after { content: ""; position: absolute; top: 90%; height: calc(20% + var(--letter-gap)); border-left: 2px dotted #ffffff; }
+}

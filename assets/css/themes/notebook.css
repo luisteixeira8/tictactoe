@@ -1,0 +1,40 @@
+/* Notebook: squared paper, blue pen against red pencil, scores kept in strokes. */
+[data-theme="notebook"] {
+  --bg: #fcfdfd; --text: #2b3038; --muted: #56606c;
+  --panel: #ffffff; --panel-line: #3b4148; --field: #eef4f9;
+  --accent: #2a3f9d; --on-accent: #ffffff;
+  --x: #2a3f9d; --on-x: #ffffff; --o: #c92f27; --on-o: #ffffff;
+  --draw: #56606c; --on-draw: #ffffff;
+  --display: "Caveat", "Bradley Hand", cursive; --ui: "Patrick Hand", "Comic Sans MS", cursive;
+  --display-weight: 700; --dk: 1.34; --uk: 1.12; --ui-weight: 400; --ui-strong: 400;
+  --hand: 255px 14px 225px 16px / 16px 225px 14px 255px;
+}
+[data-theme="notebook"] .app-shell { background: linear-gradient(#d3e1ee 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #d3e1ee 1px, transparent 1px) 0 0 / 24px 24px; }
+[data-theme="notebook"] :is(.menu-panel, .mode-card, .score-card, .result-card, .popover, .text-btn, .icon-btn, .primary-btn, .play-again, .menu-again, .segmented, .segment) { border-radius: var(--hand); }
+[data-theme="notebook"] .hero-title { transform: rotate(-2deg); }
+[data-theme="notebook"] .turn-copy { font-size: calc(1.2rem * var(--dk)); }
+[data-theme="notebook"] .board { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke='%233b4148' stroke-width='4.500' stroke-linecap='round'%3E%3Cpath d='M99 7C103 90 96 190 101 294M201 5C197 100 205 205 199 296M6 101C95 97 200 105 295 98M5 199C90 204 210 195 294 202'/%3E%3C/svg%3E") center / 100% 100%; }
+[data-theme="notebook"] .cell { --mark: 64%; }
+[data-theme="notebook"] .mark path { stroke-dasharray: 1; }
+[data-theme="notebook"] .filled .mark:not(.still) path { animation: pen 260ms ease-in-out both; }
+[data-theme="notebook"] .filled .mark:not(.still) path + path { animation-delay: 240ms; }
+[data-theme="notebook"] .filled .mark-o:not(.still) path { animation-duration: 460ms; }
+@keyframes pen { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+[data-theme="notebook"] .loser .mark { opacity: .35; }
+[data-theme="notebook"][data-turn="X"] .win-line { color: var(--x); }
+[data-theme="notebook"][data-turn="O"] .win-line { color: var(--o); }
+[data-theme="notebook"] .win-line path { stroke-width: 2.2; }
+[data-theme="notebook"] .tally { display: flex; gap: 9px; color: var(--player); }
+[data-theme="notebook"] .tally:not(:empty) + .score-num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+[data-theme="notebook"] .tally span { position: relative; display: flex; gap: 4px; }
+[data-theme="notebook"] .tally i { width: 3px; height: 22px; border-radius: 3px; background: currentColor; transform: rotate(4deg); }
+[data-theme="notebook"] .tally i:nth-child(2n) { transform: rotate(-3deg); }
+[data-theme="notebook"] .tally i:nth-child(5) { position: absolute; left: 50%; top: -3px; height: 29px; transform: rotate(-62deg); }
+@media (max-width: 759px) { [data-theme="notebook"] .tally { gap: 5px; } [data-theme="notebook"] .tally span { gap: 2px; } [data-theme="notebook"] .tally i { width: 2px; height: 17px; } }
+@media (min-width: 1180px) { [data-theme="notebook"] .app-shell::before { content: ""; position: absolute; inset: 0 auto 0 72px; width: 2px; background: #eba6a1; z-index: -1; } }
+
+/* Title: written into a hand-drawn grid. */
+[data-theme="notebook"] .hero-title { --letter-size: 1.2; }
+@media (min-width: 1024px) and (min-height: 501px), (min-width: 760px) and (min-height: 501px) and (orientation: landscape) {
+  [data-theme="notebook"] .title-grid { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke='%233b4148' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M101 6C97 90 104 200 99 294M199 8C204 110 195 190 201 292M7 99C95 104 200 95 294 101M6 201C90 196 205 205 293 199'/%3E%3C/svg%3E") center / 100% 100%; }
+}
