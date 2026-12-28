@@ -1,0 +1,39 @@
+/* Console: an old handheld. Four greens, hard pixels, no smooth movement on the screen. */
+[data-theme="console"] {
+  --bg: #d9d6ce; --text: #2a2a33; --muted: #55545f;
+  --panel: #ebe9e2; --panel-line: #a7a49b; --field: #d9d6ce;
+  --accent: #a82056; --on-accent: #ffffff;
+  --x: #a82056; --on-x: #ffffff; --o: #33343f; --on-o: #ffffff;
+  --draw: #55545f; --on-draw: #ffffff;
+  --display: "Press Start 2P", "Courier New", monospace; --ui: "VT323", "Courier New", monospace;
+  --display-weight: 400; --dk: .62; --uk: 1.3; --ui-weight: 400; --ui-strong: 400; --caps: uppercase;
+  --radius: 8px; --radius-s: 6px; --focus: #24330f;
+  --lcd-0: #24330f; --lcd-1: #52691f; --lcd-2: #8a9c3d; --lcd-3: #a6b84f;
+}
+[data-theme="console"] :is(.turn-copy, .mode-name, .result-title, .primary-btn, .play-again, .menu-again) { line-height: 1.45; }
+[data-theme="console"] :is(.primary-btn, .play-again) { border-radius: 99px; box-shadow: inset 0 -4px 0 #7c133d; padding-inline: 24px; }
+[data-theme="console"] .menu-again { border-radius: 99px; }
+[data-theme="console"] .board-shell { background: #4b4c5c; padding: 5% 7% 7%; border-radius: 12px 12px 44px 12px; }
+[data-theme="console"] .board-shell::after { content: ""; position: absolute; left: 2.300%; top: 42%; width: 2.200%; aspect-ratio: 1; border-radius: 50%; background: #ff3b4e; }
+[data-theme="console"] .board { background: linear-gradient(var(--lcd-2) 0 0) 33.333% 0 / 4px 100% no-repeat, linear-gradient(var(--lcd-2) 0 0) 66.667% 0 / 4px 100% no-repeat, linear-gradient(var(--lcd-2) 0 0) 0 33.333% / 100% 4px no-repeat, linear-gradient(var(--lcd-2) 0 0) 0 66.667% / 100% 4px no-repeat, var(--lcd-3); }
+[data-theme="console"] .cell { color: var(--lcd-0); --mark: 58%; }
+[data-theme="console"] .mark-o { color: var(--lcd-1); }
+[data-theme="console"] .filled .mark:not(.still) { animation: pixel-load 320ms steps(8) both; }
+@keyframes pixel-load { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+[data-theme="console"] .winner { background: var(--lcd-0); animation: lcd-blink 640ms steps(1) 3 both; }
+[data-theme="console"] .winner .mark { color: #d3e47c; }
+@keyframes lcd-blink { 0% { background: var(--lcd-1); } 50%, 100% { background: var(--lcd-0); } }
+[data-theme="console"] .loser .mark { color: var(--lcd-2); }
+[data-theme="console"] .win-line { display: none; }
+[data-theme="console"] :is(.restart-in, .restart-out) .cell { animation-timing-function: steps(3); }
+[data-theme="console"] .shake { animation-timing-function: steps(2); }
+[data-theme="console"] .confetti { width: 10px; height: 10px; animation-timing-function: steps(9); }
+[data-theme="console"] .theme-thumb { border-radius: 4px; }
+
+/* Title: letters on the same green screen. */
+[data-theme="console"] .hero-title { --letter-size: .56; --letter-gap: 0px; }
+[data-theme="console"] .title-word b { background: var(--lcd-3); color: var(--lcd-0); box-shadow: inset 0 0 0 1px var(--lcd-2); padding: 6% 0 0 6%; animation-timing-function: steps(5); }
+[data-theme="console"] .title-word .title-t { background: var(--lcd-0); color: #d3e47c; }
+@media (min-width: 1024px) and (min-height: 501px), (min-width: 760px) and (min-height: 501px) and (orientation: landscape) {
+  [data-theme="console"] .title-grid { border: 14px solid #4b4c5c; border-radius: 10px 10px 30px 10px; }
+}

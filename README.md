@@ -12,7 +12,7 @@ A polished browser version of the classic game, built with plain HTML, CSS and J
 
 ## About the game
 
-This project turns Tic Tac Toe into a small arcade-style experience. It includes two-player and CPU modes, three difficulty levels, procedural sound, light and dark themes, and responsive controls for keyboard, mouse and touch.
+This project turns Tic Tac Toe into a small arcade-style experience. It includes two-player and CPU modes, three difficulty levels, procedural sound, six visual themes, and responsive controls for keyboard, mouse and touch.
 
 The interface, styles and game logic are kept in separate files and run directly in the browser. Open `index.html` or serve the repository with any static file server.
 
@@ -21,13 +21,13 @@ The interface, styles and game logic are kept in separate files and run directly
 - Play against another person on the same device or challenge the CPU
 - Choose between easy, medium and hard CPU difficulty
 - Keep track of wins, draws, streaks and recent results during the session
-- Switch between light and dark themes
-- Adjust procedural sound from 0% to 100%
+- Pick one of six themes, from the menu or in the middle of a round
+- Hear a different background song and set of sounds in each theme, with separate volumes for music and sounds
 - Navigate the board with a keyboard, mouse or touchscreen
 - Play comfortably on desktop, tablet and mobile screens
 - Reduce animations through the operating system's motion preference
 
-The game does not use cookies, analytics or `localStorage`. Scores and settings reset when the page is reloaded.
+The game does not use cookies or analytics. It keeps two values in `localStorage`: the name of the chosen theme and the music and sound volumes. Scores and other settings reset when the page is reloaded.
 
 ## Running the game
 
@@ -95,17 +95,39 @@ When several moves have the same score, the game chooses between them at random.
 | Arrow keys | Move between board cells |
 | `Enter` / `Space` | Place a mark or activate a control |
 | `R` | Restart the current round |
-| `Escape` | Close the volume panel or return to the menu |
+| `Escape` | Close the open panel or return to the menu |
 
 The board uses grid semantics and descriptive labels for screen readers. Turn updates are announced politely, while results use a separate assertive live region. Focus moves to the rematch button when a round ends.
 
-## Design and motion
+## Themes
 
-The interface uses coral for X and acid green for O, with separate palettes for the dark and light themes. Chakra Petch and IBM Plex Mono are loaded from Google Fonts, with system fallbacks when the request is unavailable.
+| Theme | Board | A win |
+|---|---|---|
+| Toy (default) | Tilted board with thick plastic pieces | The three pieces jump |
+| Tile | Portuguese *azulejo* panel | The tiles light up one after another |
+| Poster | Flat colour that changes with the turn | The pieces merge into one stripe |
+| Notebook | Squared paper, pen and pencil | A hand-drawn stroke |
+| Stars | Night sky with stars and planets | A constellation line |
+| Console | Old handheld with a green screen | The cells blink in negative |
 
-Animations give each action a distinct response: X and O draw differently, winning cells rise before the line appears, draws shake the board, and rematches rebuild the grid. If `prefers-reduced-motion` is enabled, animation and transition durations are reduced.
+Changing theme keeps the round and the scores. Each theme loads its own typefaces from Google Fonts, with system fallbacks when the request is unavailable.
 
-Sound effects are generated at runtime with the Web Audio API, so the project does not need audio files. Placements, interface actions, wins, losses and draws each have their own short sound.
+If `prefers-reduced-motion` is enabled, animations and transitions are cut to almost nothing.
+
+## Music and sounds
+
+Everything is generated at runtime with the Web Audio API, so the project has no audio files. The songs were written for this game.
+
+| Theme | Music | Placing a piece |
+|---|---|---|
+| Toy | Toy mallets over a bouncing bass | Plastic knocking on the board |
+| Tile | Plucked guitar in a minor key | Ceramic tap and a guitar string |
+| Poster | Funk bass, drums and short chords | Kick and clap for X, tom for O |
+| Notebook | Slow electric piano with brushes | Pen strokes on paper |
+| Stars | Long pads and glass notes with reverb | Glass chimes |
+| Console | 8-bit melody, arpeggios and noise | Rising or falling beeps |
+
+Browsers block sound until the first interaction, so the music starts with the first click or key press. It gets quieter while a result plays and stops when the tab is hidden.
 
 ## Project structure
 
@@ -113,54 +135,41 @@ Sound effects are generated at runtime with the Web Audio API, so the project do
 tictactoe/
 ├── .github/workflows/           # GitHub Pages deployment
 ├── assets/
-│   ├── css/styles.css           # Themes, layout and animation
-│   └── js/game.js               # Game logic, CPU, input and sound
+│   ├── css/styles.css           # Layout and structure shared by all themes
+│   ├── css/themes/              # One stylesheet per theme
+│   ├── js/themes.js             # Theme list, pieces, switching and storage
+│   ├── js/sound.js              # Songs, instruments and effects of each theme
+│   └── js/game.js               # Game logic, CPU and input
 ├── favicon.svg                  # Browser icon
 ├── index.html                   # Accessible page structure
 └── README.md                    # Project overview
 ```
 
-The JavaScript is organised by responsibility inside an IIFE:
+`game.js` is organised by responsibility inside an IIFE:
 
 - game and session state
 - move validation and result detection
 - CPU strategies and minimax search
 - rendering and accessibility labels
 - animation triggers
-- procedural audio
 - pointer, touch and keyboard input
 
 ## Browser support
 
-The game targets current versions of Chrome, Edge, Firefox and Safari. It relies on modern browser features such as CSS Grid, custom properties, `color-mix()`, the Web Animations API and the Web Audio API.
-
-Effects such as `backdrop-filter` improve the presentation but are not required to play.
+The game targets current versions of Chrome, Edge, Firefox and Safari. It relies on modern browser features such as CSS Grid, custom properties, `:is()`, the Web Animations API and the Web Audio API.
 
 ## Customisation
 
-The main design tokens are defined near the top of `assets/css/styles.css`.
+### Adding a theme
 
-### Player colours
+1. Add an entry to `list` in `assets/js/themes.js` with its `id`, `name`, `fonts`, both pieces and a thumbnail. Pieces are SVG drawn in a 100 × 100 box.
+2. Create `assets/css/themes/<id>.css`, scope every rule to `[data-theme="<id>"]` and set the colour, font and radius variables listed at the top of `styles.css`.
+3. Link the stylesheet in `index.html`.
+4. Add a song to `songs` and a set of effects to `fx` in `assets/js/sound.js`, both under the theme's `id`. Without them the theme has no music and uses the Toy sounds.
 
-```css
-:root {
-  --x: #ff6047;
-  --o: #cbff54;
-}
-```
+### Default theme
 
-If you change them, update the corresponding values under `[data-theme="light"]` as well.
-
-### Animation timing
-
-```css
-:root {
-  --fast: 160ms;
-  --mid: 360ms;
-  --ease: cubic-bezier(.2, .8, .2, 1);
-  --snap: cubic-bezier(.16, 1, .3, 1);
-}
-```
+Change `DEFAULT_ID` in `assets/js/themes.js`.
 
 ### Default CPU difficulty
 

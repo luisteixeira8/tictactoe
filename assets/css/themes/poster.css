@@ -1,0 +1,38 @@
+/* Poster: flat colour and huge shapes. The page itself shows whose turn it is. */
+[data-theme="poster"] {
+  --bg: #f0452f; --text: #161616; --muted: #161616;
+  --panel: transparent; --panel-line: #161616; --field: transparent; --field-line: #161616; --popover: #ffffff; --panel-muted: currentColor;
+  --accent: #161616; --on-accent: #ffffff;
+  --x: #161616; --on-x: #ffffff; --o: #ffffff; --on-o: #161616;
+  --draw: #161616; --on-draw: #ffffff;
+  --display: "Bowlby One", "Arial Black", sans-serif; --ui: "Archivo", Arial, sans-serif;
+  --display-weight: 400; --dk: .82; --ui-weight: 600; --ui-strong: 800; --caps: uppercase;
+  --border: 3px; --radius: 0px; --radius-s: 0px;
+}
+[data-theme="poster"][data-turn="O"] {
+  --bg: #2450e0; --text: #ffffff; --muted: #ffffff; --panel-line: #ffffff; --field-line: #ffffff;
+  --accent: #ffffff; --on-accent: #161616; --draw: #ffffff; --on-draw: #161616;
+}
+[data-theme="poster"][data-turn="D"] { --bg: #ffc21a; }
+[data-theme="poster"] .popover { color: #161616; --text: #161616; --panel-text: #161616; --accent: #161616; border-color: #161616; }
+[data-theme="poster"] body { transition: background-color 180ms; }
+[data-theme="poster"] .menu-panel { border: 0; padding: 0; }
+[data-theme="poster"] :is(.mode-card, .score-card).active { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+[data-theme="poster"] .mini-mark, [data-theme="poster"] .result-emblem, [data-theme="poster"] .history-chip { box-shadow: 0 0 0 2px var(--on-player); }
+[data-theme="poster"] .primary-btn { min-height: 68px; font-size: 1.35rem; background: #ffffff; color: #161616; }
+[data-theme="poster"] .result-card { border: 0; padding: 0; }
+[data-theme="poster"] .cell { --mark: 94%; }
+[data-theme="poster"] .cell:not(.filled)::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--text); }
+[data-theme="poster"] .filled .mark:not(.still) { animation: poster-slam 260ms cubic-bezier(.3, 0, .2, 1) both; }
+@keyframes poster-slam { from { transform: scale(2); opacity: 0; } 70% { transform: scale(.92); opacity: 1; } }
+[data-theme="poster"] .loser .mark { opacity: .28; transition: opacity var(--mid); }
+[data-theme="poster"][data-turn="X"] .win-line { color: #161616; }
+[data-theme="poster"][data-turn="O"] .win-line { color: #ffffff; }
+[data-theme="poster"] .win-line path { stroke-width: 8.4; stroke-linecap: butt; }
+[data-theme="poster"] .theme-thumb { border-radius: 0; }
+
+/* Title: cut-out blocks, set tight. */
+[data-theme="poster"] .hero-title { --letter-size: .74; --letter-gap: 0px; }
+[data-theme="poster"] .title-word b { color: #161616; }
+[data-theme="poster"] .title-word .title-t { background: #161616; color: #ffffff; }
+[data-theme="poster"] .title-word .title-o { background: #ffffff; color: #161616; border-radius: 50%; }

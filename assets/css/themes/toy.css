@@ -1,0 +1,59 @@
+/* Toy: a tilted white board and thick plastic pieces that drop into place. */
+[data-theme="toy"] {
+  --bg: #ffcb3d; --text: #4a2a00; --muted: #6b4708;
+  --panel: #ffffff; --panel-line: #ffffff; --field: #f0ecfb;
+  --accent: #d42a64; --on-accent: #ffffff;
+  --x: #d42a64; --on-x: #ffffff; --o: #0e7c7c; --on-o: #ffffff;
+  --draw: #6b4708; --on-draw: #ffffff;
+  --display: "Fredoka", "Arial Rounded MT Bold", sans-serif; --ui: var(--display);
+  --ui-weight: 500; --ui-strong: 600;
+  --radius: 26px; --radius-s: 16px;
+  --tilt: .72; --hero-k: 1.22; --depth: #a899d6; --focus: #4a2a00;
+}
+[data-theme="toy"] :is(.primary-btn, .play-again) { box-shadow: 0 5px 0 #94153f; }
+[data-theme="toy"] :is(.text-btn, .icon-btn) { box-shadow: 0 4px 0 #d99a10; }
+[data-theme="toy"] .menu-again { box-shadow: 0 5px 0 #c9bfe8; }
+[data-theme="toy"] :is(.primary-btn, .play-again, .text-btn, .icon-btn, .menu-again):active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
+
+/* The square board is turned 45° and squashed; its diagonal fills the shell. */
+[data-theme="toy"] .board-shell { aspect-ratio: 1 / calc(var(--tilt) + .14); display: grid; justify-items: center; align-items: center; }
+[data-theme="toy"] .board {
+  width: 69%; margin-top: 2%; transform: scaleY(var(--tilt)) rotate(45deg);
+  background: #d9d0f2; border-radius: 20px; padding: 6px; --cell-gap: 6px;
+  box-shadow: 2px 2px 0 var(--depth), 4px 4px 0 var(--depth), 6px 6px 0 var(--depth), 8px 8px 0 var(--depth), 10px 10px 0 var(--depth), 12px 12px 0 var(--depth), 14px 14px 0 var(--depth), 16px 16px 0 var(--depth), 25px 25px 0 #e8ae1f;
+}
+[data-theme="toy"] .cell { background: #ffffff; border-radius: 14px; --mark: 68%; }
+[data-theme="toy"] .cell::before { content: ""; position: absolute; inset: 21%; border-radius: 50%; background: #ebe5fa; transition: background var(--fast); }
+[data-theme="toy"] .filled::before { background: #d6ccf0; }
+[data-theme="toy"] .mark { position: relative; }
+[data-theme="toy"] .filled .mark:not(.still) { animation: toy-drop 520ms cubic-bezier(.4, 0, .9, .6) both; }
+@keyframes toy-drop {
+  0% { transform: translate(-150%, -150%); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  20% { opacity: 1; }
+  52% { transform: none; animation-timing-function: cubic-bezier(.1, .6, .4, 1); }
+  70% { transform: translate(-16%, -16%); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  88% { transform: none; }
+  94% { transform: translate(-3%, -3%); }
+  100% { transform: none; opacity: 1; }
+}
+[data-theme="toy"] .winner { background: #fff1c4; }
+[data-theme="toy"] .winner .mark, [data-theme="toy"] .winner .mark:not(.still) { animation: toy-jump 620ms 3 both; animation-delay: calc(440ms + var(--delay)); }
+@keyframes toy-jump { 0%, 100% { transform: none; animation-timing-function: cubic-bezier(.1, .6, .4, 1); } 45% { transform: translate(-34%, -34%); animation-timing-function: cubic-bezier(.6, 0, .9, .4); } }
+[data-theme="toy"] .loser .mark { opacity: .4; }
+[data-theme="toy"] .win-line { display: none; }
+[data-theme="toy"] .confetti { border-radius: 50%; width: 12px; height: 12px; }
+@media (min-width: 760px) {
+  [data-theme="toy"] { --tilt: .62; }
+  /* The tilted board is shorter, so it can be wider. */
+  [data-theme="toy"] .game-layout { --board-width: min(640px, max(300px, calc((100svh - 300px) * 1.28))); }
+}
+
+/* Title: toy letter blocks. */
+[data-theme="toy"] .title-word b { background: #ffffff; color: #4a2a00; border-radius: 22%; box-shadow: 0 calc(var(--letter) * .1) 0 #d99a10; rotate: 3deg; }
+[data-theme="toy"] .title-word b:nth-child(2n) { rotate: -4deg; }
+[data-theme="toy"] .title-word:nth-child(2) b { rotate: -3deg; }
+[data-theme="toy"] .title-word:nth-child(2) b:nth-child(2) { rotate: 4deg; }
+[data-theme="toy"] .title-word .title-t { background: var(--x); color: #ffffff; box-shadow: 0 calc(var(--letter) * .1) 0 #94153f; }
+[data-theme="toy"] .title-word .title-o { background: var(--o); color: #ffffff; box-shadow: 0 calc(var(--letter) * .1) 0 #084f4f; }
+[data-theme="toy"] .hero-title { --letter-size: .78; }
+@media (min-width: 760px) { [data-theme="toy"] .title-grid { gap: calc(var(--letter) * .2); } }
