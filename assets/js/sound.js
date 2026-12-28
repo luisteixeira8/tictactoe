@@ -1,4 +1,4 @@
-/* Music and effects, generated with the Web Audio API. Every theme has its own instruments, song and sounds. */
+/* Music and effects, generated with the Web Audio API, except for the song and guitar of the Tile theme, which are recorded. Every theme has its own instruments, song and sounds. */
 window.Sound = (() => {
   'use strict';
 
@@ -79,19 +79,22 @@ window.Sound = (() => {
     source.start(t, Math.random() * .5); source.stop(end + .02);
   }
 
-  // Plucked string (Karplus-Strong), rendered once per note.
-  const strings = new Map();
-  function stringBuffer(f) {
-    if (strings.has(f)) return strings.get(f);
-    const rate = ctx.sampleRate, period = Math.round(rate / f), buffer = ctx.createBuffer(1, Math.round(rate * 1.8), rate), data = buffer.getChannelData(0);
-    for (let i = 0, last = 0; i < period; i++) data[i] = last = last * .45 + (Math.random() * 2 - 1) * .55;
-    for (let i = period + 1; i < data.length; i++) data[i] = (data[i - period] + data[i - period - 1]) * .4985;
-    let peak = 0;
-    for (const v of data) peak = Math.max(peak, Math.abs(v));
-    for (let i = 0; i < data.length; i++) data[i] /= peak;
-    const string = { buffer, rate: f * (period + .5) / rate };
-    strings.set(f, string);
-    return string;
+  // The Tile theme plays recorded audio, fetched from tile-audio.js the first time it is needed.
+  let recorded = null, loading = null;
+  function loadRecorded() {
+    return loading ||= new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'assets/js/tile-audio.js'; script.onload = resolve; script.onerror = reject;
+      document.head.append(script);
+    }).then(async () => {
+      const decode = audio => new Promise((resolve, reject) => ctx.decodeAudioData(Uint8Array.from(atob(audio), c => c.charCodeAt(0)).buffer, resolve, reject));
+      const { song, guitar } = window.TileAudio;
+      delete window.TileAudio;
+      recorded = {
+        song: await decode(song),
+        guitar: await Promise.all(Object.entries(guitar).map(async ([note, audio]) => ({ f: frequency(note), buffer: await decode(audio) })))
+      };
+    }).catch(error => { loading = null; throw error; });
   }
 
   // Each instrument is (to, time, frequency, seconds, velocity).
@@ -99,9 +102,11 @@ window.Sound = (() => {
     mallet(to, t, f, d, v) { tone(to, t, { f, vel: v, dur: .55 }); tone(to, t, { f: f * 4, vel: v * .28, dur: .07 }); tone(to, t, { f: f * 2, vel: v * .16, dur: .22, wet: .3 }); },
     oompah(to, t, f, d, v) { tone(to, t, { f, type: 'triangle', vel: v, dur: .24, attack: .012 }); },
     guitar(to, t, f, d, v) {
-      const string = stringBuffer(f), source = ctx.createBufferSource(), gain = envelope(t, v, .002, Math.max(.7, d * 1.6));
-      source.buffer = string.buffer; source.playbackRate.value = string.rate;
-      source.connect(gain); connect(gain, to, f > 400 ? .2 : -.15, .16); source.start(t);
+      if (!recorded) { loadRecorded().catch(() => {}); return; }
+      const distance = note => Math.abs(Math.log2(f / note.f)), note = recorded.guitar.reduce((best, next) => distance(next) < distance(best) ? next : best);
+      const source = ctx.createBufferSource(), gain = ctx.createGain();
+      source.buffer = note.buffer; source.playbackRate.value = f / note.f; gain.gain.value = v;
+      source.connect(gain); connect(gain, to, 0, .15); source.start(t);
     },
     keys(to, t, f, d, v) { tone(to, t, { f, vel: v, dur: d * 1.3, attack: .012 }); tone(to, t, { f: f * 2, vel: v * .22, dur: d * .5 }); tone(to, t, { f, type: 'triangle', vel: v * .35, dur: d * .8, cutoff: 1200, wet: .2 }); },
     pad(to, t, f, d, v) { [-7, 7].forEach(detune => tone(to, t, { f, type: 'sawtooth', vel: v, attack: d * .4, dur: d * .8, cutoff: 700, detune, pan: detune / 14, wet: .5 })); },
@@ -119,7 +124,7 @@ window.Sound = (() => {
 
   /* ---- Songs ----
      One token per step: a note, notes joined by +, x for drums, or a dot for silence. Bars are split by |.
-     Shorter tracks repeat. `parts` says in which passes of the whole song a track plays, so the loop keeps changing. */
+     Shorter tracks repeat. `parts` says in which passes of the whole song a track plays, so the loop keeps changing. A `recorded` song is one audio file that repeats. */
 
   const songs = {
     toy: {
@@ -130,12 +135,7 @@ window.Sound = (() => {
         { play: 'block', vel: .07, parts: '0111', notes: '. . x . . . x x' }
       ]
     },
-    tile: {
-      bpm: 84, gain: 1.9, perBeat: 2, tracks: [
-        { play: 'guitar', vel: .22, len: 3, notes: 'A2 E3 A3 C4 E4 C4 A3 E3 | D3 A3 D4 F4 A4 F4 D4 A3 | E2 B2 E3 G#3 D4 B3 G#3 E3 | A2 E3 A3 C4 E4 C4 A3 E3 | F2 C3 F3 A3 C4 A3 F3 C3 | C3 G3 C4 E4 G4 E4 C4 G3 | E2 B2 E3 G#3 D4 B3 G#3 B3 | A2 E3 A3 C4 E4 . . .' },
-        { play: 'guitar', vel: .24, len: 3, parts: '0110', notes: 'E5 . . . C5 . B4 A4 | F5 . . E5 D5 . . . | B4 . C5 D5 E5 . D5 B4 | C5 . . B4 A4 . . . | A5 . . G5 F5 . E5 . | G5 . . . E5 . . . | F5 E5 D5 . B4 . G#4 . | A4 . . . . . . .' }
-      ]
-    },
+    tile: { gain: .31, recorded: true },
     poster: {
       bpm: 104, gain: .8, perBeat: 4, tracks: [
         { play: 'kick', vel: .42, notes: 'x . . . . . x . x . . . . . . .' },
@@ -183,10 +183,20 @@ window.Sound = (() => {
     if (player || !ctx || !level.music) return;
     const song = songs[Themes.current.id];
     if (!song) return;
-    song.tracks.forEach(track => { track.steps ||= parse(track.notes); });
+    if (song.recorded && !recorded) {
+      loadRecorded().then(() => { if (songs[Themes.current.id] === song) startMusic(delay); }, () => {});
+      return;
+    }
     const dry = ctx.createGain(), wet = ctx.createGain();
     dry.gain.value = wet.gain.value = song.gain;
     dry.connect(music.dry); wet.connect(music.wet);
+    if (song.recorded) {
+      const source = ctx.createBufferSource();
+      source.buffer = recorded.song; source.loop = true; source.connect(dry); source.start(ctx.currentTime + delay);
+      player = { song, dry, wet, source };
+      return;
+    }
+    song.tracks.forEach(track => { track.steps ||= parse(track.notes); });
     player = { song, dry, wet, step: 0, time: ctx.currentTime + delay, length: Math.max(...song.tracks.map(track => track.steps.length)) };
     player.timer = setInterval(schedule, 60);
     schedule();
@@ -205,10 +215,10 @@ window.Sound = (() => {
   }
   function stopMusic() {
     if (!player) return;
-    const { timer, dry, wet } = player;
+    const { timer, source, dry, wet } = player;
     clearInterval(timer); player = null;
     [dry, wet].forEach(node => node.gain.setTargetAtTime(0, ctx.currentTime, .1));
-    setTimeout(() => { dry.disconnect(); wet.disconnect(); }, 900);
+    setTimeout(() => { source?.stop(); dry.disconnect(); wet.disconnect(); }, 900);
   }
   // Results are heard over the music.
   function duck() {
@@ -233,10 +243,10 @@ window.Sound = (() => {
     },
     tile: {
       click: t => { tone(effects, t, { f: 2300, vel: .1, dur: .05 }); tone(effects, t, { f: 3650, vel: .05, dur: .035 }); hiss(effects, t, { f: 5000, vel: .05, dur: .012 }); },
-      X: t => { hiss(effects, t, { f: 1700, vel: .24, dur: .035 }); tone(effects, t, { f: 1500, vel: .1, dur: .06 }); play.guitar(effects, t + .05, frequency('A3'), .4, .4); },
-      O: t => { hiss(effects, t, { f: 2500, vel: .2, dur: .03 }); tone(effects, t, { f: 2100, vel: .09, dur: .06 }); play.guitar(effects, t + .05, frequency('E4'), .4, .4); },
-      start: run('guitar', 'A3 C4 E4 A4', .06, .34, .8), restart: run('guitar', 'E4 A3', .09, .32, .5),
-      win: run('guitar', 'A3 C#4 E4 A4 C#5 E5+A5', .09, .4, 1), lose: run('guitar', 'F4 E4 C4 A3', .17, .38, .8), draw: run('guitar', 'E4 D4 E4+B4', .15, .36, .8)
+      X: t => { tone(effects, t, { f: 1500, vel: .1, dur: .06 }); play.guitar(effects, t + .05, frequency('G3'), 0, .15); },
+      O: t => { tone(effects, t, { f: 2100, vel: .09, dur: .06 }); play.guitar(effects, t + .05, frequency('D4'), 0, .15); },
+      start: run('guitar', 'G3 B3 D4 G4', .06, .17), restart: run('guitar', 'D4 G3', .09, .15),
+      win: run('guitar', 'G3 B3 D4 G4 B3 D4+G4', .09, .18), lose: run('guitar', 'D4 C4 B3 G3', .17, .18), draw: run('guitar', 'D4 C4 D4+G4', .15, .17)
     },
     poster: {
       click: t => { hiss(effects, t, { f: 1700, q: 2, vel: .24, dur: .03 }); tone(effects, t, { f: 160, glide: .5, vel: .2, dur: .05 }); },

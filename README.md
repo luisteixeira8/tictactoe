@@ -12,7 +12,7 @@ A polished browser version of the classic game, built with plain HTML, CSS and J
 
 ## About the game
 
-This project turns Tic Tac Toe into a small arcade-style experience. It includes two-player and CPU modes, three difficulty levels, procedural sound, six visual themes, and responsive controls for keyboard, mouse and touch.
+This project turns Tic Tac Toe into a small arcade-style experience. It includes two-player and CPU modes, three difficulty levels, original music, six visual themes, and responsive controls for keyboard, mouse and touch.
 
 The interface, styles and game logic are kept in separate files and run directly in the browser. Open `index.html` or serve the repository with any static file server.
 
@@ -116,18 +116,20 @@ If `prefers-reduced-motion` is enabled, animations and transitions are cut to al
 
 ## Music and sounds
 
-Everything is generated at runtime with the Web Audio API, so the project has no audio files. The songs were written for this game.
+Almost everything is generated at runtime with the Web Audio API. The exception is the Tile theme, which plays a recorded song and recorded guitar notes. The other songs were written for this game.
 
 | Theme | Music | Placing a piece |
 |---|---|---|
 | Toy | Toy mallets over a bouncing bass | Plastic knocking on the board |
-| Tile | Plucked guitar in a minor key | Ceramic tap and a guitar string |
+| Tile | "Fado de Jogo", a recorded instrumental that repeats | Ceramic tap and a guitar string |
 | Poster | Funk bass, drums and short chords | Kick and clap for X, tom for O |
 | Notebook | Slow electric piano with brushes | Pen strokes on paper |
 | Stars | Long pads and glass notes with reverb | Glass chimes |
 | Console | 8-bit melody, arpeggios and noise | Rising or falling beeps |
 
 Browsers block sound until the first interaction, so the music starts with the first click or key press. It gets quieter while a result plays and stops when the tab is hidden.
+
+The Tile audio is in `assets/js/tile-audio.js` (about 1.6 MB), which loads only when the theme needs it. The guitar notes come from [Spanish classical guitar](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html) by FreePats, CC0 1.0.
 
 ## Project structure
 
@@ -139,6 +141,7 @@ tictactoe/
 │   ├── css/themes/              # One stylesheet per theme
 │   ├── js/themes.js             # Theme list, pieces, switching and storage
 │   ├── js/sound.js              # Songs, instruments and effects of each theme
+│   ├── js/tile-audio.js         # Recorded song and guitar notes for the Tile theme
 │   └── js/game.js               # Game logic, CPU and input
 ├── favicon.svg                  # Browser icon
 ├── index.html                   # Accessible page structure
