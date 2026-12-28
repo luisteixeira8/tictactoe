@@ -101,7 +101,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--text); outl
 [data-picker="menu"] .theme-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 /* The name has nine letters, so it is a board too: the three Ts are X's winning column, and the O is an O.
    One row on small screens, 3 × 3 where there is room. Themes style the letters. */
-.hero-title { --letter: clamp(22px, calc((100vw - 118px) / 9), 46px); --letter-gap: 2px; margin: 0 60px 0 0; min-height: 44px; display: flex; align-items: center; }
+.hero-title { --letter: clamp(22px, calc((100vw - 118px) / 9), 37px); --letter-gap: 2px; margin: 0 60px 0 0; min-height: 44px; display: flex; align-items: center; }
 .title-grid { display: flex; gap: calc(var(--letter) * .3); }
 .title-word { display: flex; gap: var(--letter-gap); }
 .title-word b {
@@ -308,6 +308,7 @@ input:focus-visible + .switch { outline: 3px solid var(--text); outline-offset: 
   [data-picker="menu"] .theme-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); margin: 0; }
 }
 @media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .hero-title { --letter: 46px; }
   .menu-grid { width: min(100%, 520px); grid-template: "title" auto "stage" auto "panel" auto / minmax(0, 1fr); gap: 28px; --hero-size: clamp(260px, calc(100svh - 640px), 480px); }
 }
 
