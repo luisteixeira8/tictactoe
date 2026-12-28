@@ -290,16 +290,17 @@
   function labelLevel(level) { return ({easy:'EASY',medium:'MEDIUM',hard:'HARD'})[level]; }
 
   // The menu board plays scripted games one after another. X always wins, because the page colours follow X in the menu.
-  // With reduced motion it shows one finished game and stays still.
+  // With reduced motion, or a theme change while paused, it shows one finished game and stays still.
   const DEMO_GAMES = [[4,0,2,6,3,8,5], [0,4,6,2,3], [4,1,0,8,6,3,2], [0,4,8,2,6,3,7], [8,4,2,6,5]];
   const DEMO_MOVE = 620, DEMO_REST = 3400;
-  const demo = { board: $('#heroBoard'), cells: $$('#heroBoard .cell'), line: $('#heroBoard .win-line'), title: $('#menuTitle'), timers: [], next: 0 };
+  const demo = { board: $('#heroBoard'), cells: $$('#heroBoard .cell'), line: $('#heroBoard .win-line'), title: $('#menuTitle'), timers: [], next: 0, paused: false };
   demo.cells.forEach((cell, i) => cell.style.setProperty('--i', i));
 
   function stopDemo() { demo.timers.forEach(clearTimeout); demo.timers = []; }
 
   function playDemo() {
     stopDemo();
+    const still = calm.matches || demo.paused;
     const moves = DEMO_GAMES[demo.next++ % DEMO_GAMES.length], board = Array(9).fill('');
     const later = (fn, ms) => demo.timers.push(setTimeout(fn, ms));
     demo.line.classList.remove('show'); demo.title.classList.remove('cheer');
@@ -308,7 +309,7 @@
     demo.cells.forEach(cell => { cell.className = 'cell'; cell.innerHTML = ''; });
     const place = (index, turn) => {
       board[index] = turn % 2 ? 'O' : 'X';
-      demo.cells[index].innerHTML = Themes.mark(board[index], calm.matches);
+      demo.cells[index].innerHTML = Themes.mark(board[index], still);
       demo.cells[index].classList.add('filled');
       const result = evaluate(board);
       if (!result) return;
@@ -318,13 +319,13 @@
         cell.style.setProperty('--delay', `${Math.max(0, step) * 110}ms`);
       });
       drawWinLine(result.lineIndex, demo.line);
-      if (calm.matches) return;
+      if (still) return;
       demo.title.classList.add('cheer');
       later(() => { demo.line.classList.remove('show'); demo.board.classList.add('restart-out'); }, DEMO_REST);
       later(playDemo, DEMO_REST + 340);
     };
     moves.forEach((index, turn) => {
-      if (calm.matches) place(index, turn);
+      if (still) place(index, turn);
       else later(() => place(index, turn), 700 + turn * DEMO_MOVE);
     });
   }
@@ -428,7 +429,17 @@
     if(e.key.toLowerCase()==='r'&&el.game.classList.contains('active')&&!e.metaKey&&!e.ctrlKey) resetRound();
   });
 
+  $('#pauseBtn').addEventListener('click', e => {
+    demo.paused = !demo.paused; audio.click();
+    document.body.toggleAttribute('data-paused', demo.paused);
+    const btn = e.currentTarget;
+    btn.setAttribute('aria-label', demo.paused ? 'Play the board animation' : 'Pause the board animation');
+    $('.when-playing', btn).classList.toggle('hidden', demo.paused); $('.when-paused', btn).classList.toggle('hidden', !demo.paused);
+    // Pausing freezes the game where it is, unless the board is being cleared.
+    if (!demo.paused || demo.board.classList.contains('restart-out')) playDemo(); else stopDemo();
+  });
   document.addEventListener('visibilitychange', () => {
+    if (demo.paused) return;
     if (document.hidden) stopDemo(); else if (document.body.dataset.screen === 'menu') playDemo();
   });
 

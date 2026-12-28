@@ -25,7 +25,7 @@ The interface, styles and game logic are kept in separate files and run directly
 - Hear a different background song and set of sounds in each theme, with separate volumes for music and sounds
 - Navigate the board with a keyboard, mouse or touchscreen
 - Play comfortably on desktop, tablet and mobile screens
-- Reduce animations through the operating system's motion preference
+- Pause the menu animation, or reduce all animations through the operating system's motion preference
 
 The game does not use cookies or analytics. It keeps two values in `localStorage`: the name of the chosen theme and the music and sound volumes. Scores and other settings reset when the page is reloaded.
 

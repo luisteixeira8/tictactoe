@@ -45,7 +45,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--text); outl
 .brand-mark i { width: 5px; height: 5px; background: currentColor; border-radius: 1px; }
 .brand-mark i:nth-child(2n+1) { opacity: .45; }
 .brand-word { font: var(--display-weight) calc(1rem * var(--dk))/1 var(--display); text-transform: var(--caps); }
-[data-screen="menu"] :is(.brand, .theme-control) { visibility: hidden; }
+[data-screen="menu"] .brand { visibility: hidden; }
+[data-screen="menu"] .theme-control { display: none; }
 .top-actions { display: flex; gap: 8px; }
 .sound-control, .theme-control { position: relative; }
 [data-screen="menu"] .sound-control { order: 1; }
@@ -110,6 +111,15 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--text); outl
 }
 .title-word:nth-child(1) { --row: 0; } .title-word:nth-child(2) { --row: 1; } .title-word:nth-child(3) { --row: 2; }
 .title-word b:nth-child(1) { --col: 0; } .title-word b:nth-child(2) { --col: 1; } .title-word b:nth-child(3) { --col: 2; }
+/* Pause: on the theme line on small screens, beside the sound button on larger ones. */
+.stage .hero-shell { grid-area: 1 / 1; }
+.stage .theme-picker { grid-area: 2 / 1; }
+.pause-btn { z-index: 1; }
+@media (max-width: 759px) {
+  .stage .pause-btn.icon-btn { grid-area: 2 / 1; justify-self: end; margin-top: -13px; border: 0; background: none; box-shadow: none; color: var(--text); }
+}
+[data-paused] .ambient { animation-play-state: paused; }
+
 /* Themes without a tile behind each letter need closer letters and wider word gaps when in one row. */
 @media (max-width: 759px), (max-height: 500px), (max-width: 1023px) and (orientation: portrait) {
   :is([data-theme="stars"], [data-theme="notebook"]) .title-word b { width: calc(var(--letter) * .82); }
@@ -265,6 +275,7 @@ input:focus-visible + .switch { outline: 3px solid var(--text); outline-offset: 
   }
   .hero-title { grid-area: title; align-self: end; margin: 0; }
   .stage { grid-area: stage; align-self: center; gap: 26px; }
+  .pause-btn { position: absolute; top: 18px; right: calc(clamp(24px, 4vw, 48px) + 52px); }
   .menu-panel { grid-area: panel; align-self: start; padding: 18px; }
   .stage .theme-picker { width: min(100%, 560px); margin: 0 auto; }
   .stage legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
@@ -307,6 +318,7 @@ input:focus-visible + .switch { outline: 3px solid var(--text); outline-offset: 
   .menu-grid { width: 100%; grid-template: "title stage" auto "panel stage" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 10px 24px; --hero-size: calc(100svh - 120px); }
   .hero-title { grid-area: title; margin: 0; --letter: 30px; }
   .stage { grid-area: stage; gap: 14px; padding-right: 56px; }
+  .pause-btn { position: absolute; top: 70px; right: clamp(24px, 4vw, 48px); }
   .stage legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
   [data-picker="menu"] .theme-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
   .menu-panel { grid-area: panel; padding: 12px; }
@@ -325,5 +337,6 @@ input:focus-visible + .switch { outline: 3px solid var(--text); outline-offset: 
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pause-btn { display: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
