@@ -47,7 +47,7 @@ There is nothing to install or build.
 
 ## Publishing with GitHub Pages
 
-The repository includes a GitHub Actions workflow that publishes the site whenever a change is pushed to `main`.
+The repository includes a GitHub Actions workflow that publishes the site whenever a change is pushed to `main`. Only `index.html`, `favicon.svg` and `assets/` are published; add any new top-level file the site needs to the **Collect site files** step.
 
 To enable the first deployment:
 
