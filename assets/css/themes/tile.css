@@ -43,33 +43,27 @@
 [data-theme="tile"] .title-word .title-o { --tile-color: #f2b632; --corner-color: #1b43a6; }
 [data-theme="tile"] .hero-title { --letter-size: .66; --letter-gap: 2px; }
 
-/* Signature: letters set into the middle rows of a tile wall. The wall is centred on a tile, so both odd-length lines fall on its grid. */
+/* Signature: a painted plaque in the middle row of a tile wall. An odd number of tiles wide, so its edges fall on the grid. */
 @media (min-height: 501px) {
-  [data-theme="tile"] { --wall-tile: 22px; --wall-rows: 2; --foot: calc(var(--wall-tile) * var(--wall-rows) + 16px + env(safe-area-inset-bottom)); }
+  [data-theme="tile"] { --wall-tile: 22px; --plaque: 9; --foot: calc(var(--wall-tile) * 3 + 16px + env(safe-area-inset-bottom)); }
   [data-theme="tile"] .menu-screen { padding-bottom: var(--foot); }
   [data-theme="tile"] .menu-screen::before {
-    content: ""; position: absolute; inset: auto 0 env(safe-area-inset-bottom); height: calc(var(--wall-tile) * var(--wall-rows));
+    content: ""; position: absolute; inset: auto 0 env(safe-area-inset-bottom); height: calc(var(--wall-tile) * 3);
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cg transform='translate(0 0)'%3E%3Cpath fill='%23fff' d='M0 0H100V100H0Z'/%3E%3Cpath fill='none' stroke='%237f9fdb' stroke-width='4' d='M28 0A28 28 0 0 1 0 28M72 0A28 28 0 0 0 100 28M0 72A28 28 0 0 1 28 100M100 72A28 28 0 0 0 72 100'/%3E%3Cpath fill='%23c5d4f0' d='M50 38L62 50L50 62L38 50Z'/%3E%3Cpath fill='none' stroke='%2314317a' stroke-opacity='.45' stroke-width='3' d='M0 0H100V100H0Z'/%3E%3C/g%3E%3Cg transform='translate(100 0)'%3E%3Cpath fill='%237f9fdb' d='M0 0H100V100H0Z'/%3E%3Cpath fill='%23ffffff' d='M0 0H24A24 24 0 0 1 0 24ZM100 0V24A24 24 0 0 1 76 0ZM0 100V76A24 24 0 0 1 24 100ZM100 100H76A24 24 0 0 1 100 76Z'/%3E%3Cpath fill='%23fff' d='M50 50C30 44 20 32 19 19C32 20 44 30 50 50C44 70 32 80 19 81C20 68 30 56 50 50C56 30 68 20 81 19C80 32 70 44 50 50C70 56 80 68 81 81C68 80 56 70 50 50Z'/%3E%3Cpath fill='none' stroke='%2314317a' stroke-opacity='.45' stroke-width='3' d='M0 0H100V100H0Z'/%3E%3C/g%3E%3Cg transform='translate(200 0)'%3E%3Cpath fill='%23fff' d='M0 0H100V100H0Z'/%3E%3Cpath fill='none' stroke='%237f9fdb' stroke-width='4' d='M28 0A28 28 0 0 1 0 28M72 0A28 28 0 0 0 100 28M0 72A28 28 0 0 1 28 100M100 72A28 28 0 0 0 72 100'/%3E%3Cpath fill='%23c5d4f0' d='M50 38L62 50L50 62L38 50Z'/%3E%3Cpath fill='none' stroke='%2314317a' stroke-opacity='.45' stroke-width='3' d='M0 0H100V100H0Z'/%3E%3C/g%3E%3Cg transform='translate(300 0)'%3E%3Cpath fill='%23f7cf78' d='M0 0H100V100H0Z'/%3E%3Cpath fill='%237f9fdb' d='M0 0H24A24 24 0 0 1 0 24ZM100 0V24A24 24 0 0 1 76 0ZM0 100V76A24 24 0 0 1 24 100ZM100 100H76A24 24 0 0 1 100 76Z'/%3E%3Ccircle cx='50' cy='50' r='27' fill='none' stroke='%23fff' stroke-width='9'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23fff'/%3E%3Cpath fill='none' stroke='%2314317a' stroke-opacity='.45' stroke-width='3' d='M0 0H100V100H0Z'/%3E%3C/g%3E%3Cg transform='translate(0 100)'%3E%3Cpath fill='%237f9fdb' d='M0 0H100V100H0Z'/%3E%3Cpath fill='%23ffffff' d='M0 0H24A24 24 0 0 1 0 24ZM100 0V24A24 24 0 0 1 76 0ZM0 100V76A24 24 0 0 1 24 100ZM100 100H76A24 24 0 0 1 100 76Z'/%3E%3Cpath fill='%23fff' d='M50 50C30 44 20 32 19 19C32 20 44 30 50 50C44 70 32 80 19 81C20 68 30 56 50 50C56 30 68 20 81 19C80 32 70 44 50 50C70 56 80 68 81 81C68 80 56 70 50 50Z'/%3E%3Cpath fill='none' stroke='%2314317a' stroke-opacity='.45' stroke-width='3' d='M0 0H100V100H0Z'/%3E%3C/g%3E%3Cg transform='translate(100 100)'%3E%3Cpath fill='%23fff' d='M0 0H100V100H0Z'/%3E%3Cpath fill='none' stroke='%237f9fdb' stroke-width='4' d='M28 0A28 28 0 0 1 0 28M72 0A28 28 0 0 0 100 28M0 72A28 28 0 0 1 28 100M100 72A28 28 0 0 0 72 100'/%3E%3Cpath fill='%23c5d4f0' d='M50 38L62 50L50 62L38 50Z'/%3E%3Cpath fill='none' stroke='%2314317a' stroke-opacity='.45' stroke-width='3' d='M0 0H100V100H0Z'/%3E%3C/g%3E%3Cg transform='translate(200 100)'%3E%3Cpath fill='%23f7cf78' d='M0 0H100V100H0Z'/%3E%3Cpath fill='%237f9fdb' d='M0 0H24A24 24 0 0 1 0 24ZM100 0V24A24 24 0 0 1 76 0ZM0 100V76A24 24 0 0 1 24 100ZM100 100H76A24 24 0 0 1 100 76Z'/%3E%3Ccircle cx='50' cy='50' r='27' fill='none' stroke='%23fff' stroke-width='9'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23fff'/%3E%3Cpath fill='none' stroke='%2314317a' stroke-opacity='.45' stroke-width='3' d='M0 0H100V100H0Z'/%3E%3C/g%3E%3Cg transform='translate(300 100)'%3E%3Cpath fill='%23fff' d='M0 0H100V100H0Z'/%3E%3Cpath fill='none' stroke='%237f9fdb' stroke-width='4' d='M28 0A28 28 0 0 1 0 28M72 0A28 28 0 0 0 100 28M0 72A28 28 0 0 1 28 100M100 72A28 28 0 0 0 72 100'/%3E%3Cpath fill='%23c5d4f0' d='M50 38L62 50L50 62L38 50Z'/%3E%3Cpath fill='none' stroke='%2314317a' stroke-opacity='.45' stroke-width='3' d='M0 0H100V100H0Z'/%3E%3C/g%3E%3C/svg%3E") calc(50% + var(--wall-tile) / 2) 100% / calc(var(--wall-tile) * 4) calc(var(--wall-tile) * 2);
   }
-  [data-theme="tile"] .signature { bottom: calc(var(--wall-tile) * (var(--wall-rows) - 2) / 2 + env(safe-area-inset-bottom)); width: fit-content; margin: 0 auto; line-height: 1; }
-  [data-theme="tile"] .sig-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-  [data-theme="tile"] .sig-tiles { display: flex; justify-content: center; font: 400 calc(var(--wall-tile) * .62)/1 var(--display); }
-  [data-theme="tile"] .signature a { display: block; text-decoration: none; }
-  /* The link covers both rows. */
-  [data-theme="tile"] .signature a::after { content: ""; position: absolute; inset: 0; }
-  [data-theme="tile"] .signature a:focus-visible { outline: none; }
-  [data-theme="tile"] .signature a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .sig-tiles :is(b, i) { width: var(--wall-tile); height: var(--wall-tile); }
-  .sig-tiles b {
-    --corner: calc(var(--wall-tile) * .17); --corner-color: #c5d4f0;
-    display: grid; place-items: center; font-weight: inherit; color: #14317a; box-shadow: inset 0 0 0 1px #14317a;
+  [data-theme="tile"] .signature {
+    --corner: calc(var(--wall-tile) * .2);
+    bottom: calc(var(--wall-tile) + env(safe-area-inset-bottom)); width: calc(var(--wall-tile) * var(--plaque)); margin: 0 auto;
+    font: 400 .8125rem/var(--wall-tile) var(--display); color: #ffffff;
     background:
-      radial-gradient(circle at 0 0, var(--corner-color) var(--corner), transparent calc(var(--corner) + 1px)),
-      radial-gradient(circle at 100% 0, var(--corner-color) var(--corner), transparent calc(var(--corner) + 1px)),
-      radial-gradient(circle at 0 100%, var(--corner-color) var(--corner), transparent calc(var(--corner) + 1px)),
-      radial-gradient(circle at 100% 100%, var(--corner-color) var(--corner), transparent calc(var(--corner) + 1px)), var(--tile-color, #ffffff);
+      radial-gradient(circle at 0 0, #f2b632 var(--corner), transparent calc(var(--corner) + 1px)),
+      radial-gradient(circle at 100% 0, #f2b632 var(--corner), transparent calc(var(--corner) + 1px)),
+      radial-gradient(circle at 0 100%, #f2b632 var(--corner), transparent calc(var(--corner) + 1px)),
+      radial-gradient(circle at 100% 100%, #f2b632 var(--corner), transparent calc(var(--corner) + 1px)), #1b43a6;
   }
-  .signature a b { --tile-color: #1b43a6; --corner-color: #f2b632; color: #ffffff; }
-  .signature a:hover b { --tile-color: #f2b632; --corner-color: #1b43a6; color: #14317a; }
+  [data-theme="tile"] .signature a { font-weight: inherit; }
+  /* The whole plaque is the link, with extra height for touch. */
+  [data-theme="tile"] .signature a::after { content: ""; position: absolute; inset: -11px 0; }
+  [data-theme="tile"] .signature a:hover { color: #f2b632; }
 }
-@media (min-width: 760px) and (min-height: 760px) { [data-theme="tile"] { --wall-tile: 24px; --wall-rows: 4; } }
+@media (min-width: 760px) and (min-height: 760px) { [data-theme="tile"] { --wall-tile: 30px; --plaque: 7; } }
